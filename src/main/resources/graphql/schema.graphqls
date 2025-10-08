@@ -1,0 +1,32 @@
+scalar JSON
+
+type Book {
+    id: ID!
+    title: String!
+    author: Author!
+}
+
+type Author {
+    id: ID!
+    name: String!
+    books: [Book!]
+}
+
+type ResponseData{
+    tid : Int,
+    data: JSON
+    statusCode: String
+    statusMsg: String
+}
+
+type Query {
+    allBooks: ResponseData!
+    bookById(id: ID!): Book
+    allAuthors: [Author!]!
+}
+
+type Mutation {
+    insertBook(title: String!, authorId: ID!): Book
+    insertAuthor(authorName: String!) : Author
+}
+
